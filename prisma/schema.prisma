@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  ADMIN
+  CIAM_STAFF
+  OLDER_ADULT
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AlertStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+}
+
+enum GameType {
+  VISUAL_MEMORY
+  IMAGE_SEQUENCE
+  DIFFERENCES
+  WORD_ASSOCIATION
+  OBJECT_MATCHING
+  SPATIAL_MEMORY
+  SELECTIVE_ATTENTION
+  TEMPORAL_ORIENTATION
+  SEQUENCE_ORDERING
+}
+
+model User {
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  passwordHash  String?
+  role          RoleName
+  olderAdult    OlderAdult?
+  activities    Activity[]
+  reports       Report[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model OlderAdult {
+  id                    String        @id @default(cuid())
+  userId                String?       @unique
+  user                  User?         @relation(fields: [userId], references: [id])
+  firstName             String
+  lastName              String
+  documentNumber        String        @unique
+  birthDate             DateTime
+  photoUrl              String?
+  address               String?
+  phone                 String?
+  familyContactName     String
+  familyContactPhone    String
+  healthStatus          String?
+  observations          String?
+  evaluations           Evaluation[]
+  alerts                Alert[]
+  activities            Activity[]
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+model Game {
+  id          String       @id @default(cuid())
+  type        GameType     @unique
+  name        String
+  description String
+  isActive    Boolean      @default(true)
+  questions   Question[]
+  results     Result[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  gameId      String
+  game        Game     @relation(fields: [gameId], references: [id])
+  prompt      String
+  options     Json
+  answer      Json
+  level       Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Evaluation {
+  id            String      @id @default(cuid())
+  olderAdultId  String
+  olderAdult    OlderAdult  @relation(fields: [olderAdultId], references: [id])
+  scheduledFor  DateTime?
+  completedAt   DateTime?
+  score         Int?
+  riskLevel     RiskLevel?
+  aiSummary     String?
+  aiNotes       String?
+  results       Result[]
+  alerts        Alert[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Result {
+  id            String      @id @default(cuid())
+  evaluationId  String
+  evaluation    Evaluation  @relation(fields: [evaluationId], references: [id])
+  gameId        String
+  game          Game        @relation(fields: [gameId], references: [id])
+  timeSeconds   Int
+  errors        Int
+  score         Int
+  level         Int
+  metadata      Json?
+  createdAt     DateTime    @default(now())
+}
+
+model Alert {
+  id            String       @id @default(cuid())
+  olderAdultId  String
+  olderAdult    OlderAdult   @relation(fields: [olderAdultId], references: [id])
+  evaluationId  String?
+  evaluation    Evaluation?  @relation(fields: [evaluationId], references: [id])
+  title         String
+  detail        String
+  riskLevel     RiskLevel
+  status        AlertStatus  @default(OPEN)
+  recommendation String
+  createdAt     DateTime     @default(now())
+  resolvedAt     DateTime?
+}
+
+model Activity {
+  id            String      @id @default(cuid())
+  olderAdultId  String
+  olderAdult    OlderAdult  @relation(fields: [olderAdultId], references: [id])
+  assignedById  String?
+  assignedBy    User?       @relation(fields: [assignedById], references: [id])
+  name          String
+  frequency     String
+  completedAt   DateTime?
+  createdAt     DateTime    @default(now())
+}
+
+model Report {
+  id            String    @id @default(cuid())
+  createdById   String
+  createdBy     User      @relation(fields: [createdById], references: [id])
+  title         String
+  periodStart   DateTime
+  periodEnd     DateTime
+  fileUrl       String?
+  metadata      Json?
+  createdAt     DateTime  @default(now())
+}
