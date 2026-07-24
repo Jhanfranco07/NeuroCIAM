@@ -1,6 +1,7 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Settings, Clock, Zap, Eye, Brain } from 'lucide-react'
 
-const gameConfig = [
+const defaultGameConfig = [
   {
     id: 'memory',
     title: 'Memoria Visual',
@@ -51,7 +52,72 @@ const gameConfig = [
   },
 ]
 
+const STORAGE_KEY = 'neurociam-game-config'
+
+type LevelConfig = {
+  label: string
+  duration: string
+  challenge: string
+  notes: string
+}
+
+type GameConfig = {
+  id: string
+  title: string
+  description: string
+  icon: typeof Brain
+  levels: LevelConfig[]
+}
+
 export default function SettingsPage() {
+  const [gameConfig, setGameConfig] = useState<GameConfig[]>([])
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (stored) {
+      try {
+        setGameConfig(JSON.parse(stored))
+        return
+      } catch {
+        // fallback to default config
+      }
+    }
+    setGameConfig(defaultGameConfig)
+  }, [])
+
+  useEffect(() => {
+    if (!gameConfig.length) return
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameConfig))
+  }, [gameConfig])
+
+  const handleLevelChange = (gameId: string, levelLabel: string, field: keyof LevelConfig, value: string) => {
+    setGameConfig((current) =>
+      current.map((game) => {
+        if (game.id !== gameId) return game
+        return {
+          ...game,
+          levels: game.levels.map((level) =>
+            level.label !== levelLabel ? level : { ...level, [field]: value },
+          ),
+        }
+      }),
+    )
+    setSaved(false)
+  }
+
+  const resetDefaults = () => {
+    setGameConfig(defaultGameConfig)
+    setSaved(false)
+  }
+
+  const saveConfig = () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameConfig))
+    setSaved(true)
+  }
+
+  const gameConfigReady = useMemo(() => gameConfig.length > 0, [gameConfig])
+
   return (
     <div className="page-shell">
       <div style={{ maxWidth: 980, margin: '0 auto' }}>
@@ -62,16 +128,25 @@ export default function SettingsPage() {
             </div>
             <div>
               <p className="section-label" style={{ marginBottom: 6 }}>Configuración de juegos</p>
-              <h1 style={{ fontSize: 32, margin: 0 }}>Duración y niveles por actividad</h1>
+              <h1 style={{ fontSize: 32, margin: 0 }}>Editar parámetros de cada nivel</h1>
             </div>
           </div>
           <p style={{ color: 'var(--muted-foreground)', fontSize: 16, lineHeight: 1.8, margin: 0 }}>
-            Aquí puedes revisar la configuración de cada modo de evaluación. Cada nivel muestra la duración estimada y el tipo de desafío para que los supervisores conozcan cómo se estructura la evaluación.
+            Cambia la duración, el desafío y las notas de cada nivel. Los cambios se guardan en el navegador para que puedas revisar la configuración personalizada en cada sesión.
           </p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
+            <button className="btn-primary" onClick={saveConfig} style={{ minWidth: 160 }}>
+              Guardar cambios
+            </button>
+            <button className="btn-secondary" onClick={resetDefaults} style={{ minWidth: 160 }}>
+              Restaurar valores por defecto
+            </button>
+            {saved && <span style={{ alignSelf: 'center', color: '#16A97A', fontWeight: 600 }}>Guardado</span>}
+          </div>
         </div>
 
         <div className="settings-grid">
-          {gameConfig.map((game) => {
+          {gameConfigReady && gameConfig.map((game) => {
             const Icon = game.icon
             return (
               <div key={game.id} className="card" style={{ padding: 24 }}>
@@ -88,15 +163,35 @@ export default function SettingsPage() {
                 <div style={{ display: 'grid', gap: 14 }}>
                   {game.levels.map((level) => (
                     <div key={level.label} className="card" style={{ padding: 18, borderRadius: 18, background: 'var(--muted)', border: '1px solid var(--border)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                        <div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                           <p style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>{level.label}</p>
-                          <p style={{ margin: '4px 0 0', color: 'var(--muted-foreground)', fontSize: 13 }}>{level.challenge}</p>
+                          <input
+                            type="text"
+                            value={level.duration}
+                            onChange={(event) => handleLevelChange(game.id, level.label, 'duration', event.target.value)}
+                            style={{ width: 160, padding: '8px 12px', borderRadius: 12, border: '1px solid var(--border)', background: 'white' }}
+                            aria-label={`Duración de ${level.label} en ${game.title}`}
+                          />
                         </div>
-                        <div style={{ textAlign: 'right' }}>
-                          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--primary)' }}>{level.duration}</p>
-                          <p style={{ margin: '4px 0 0', color: 'var(--muted-foreground)', fontSize: 13 }}>{level.notes}</p>
-                        </div>
+                        <label style={{ display: 'grid', gap: 8 }}>
+                          <span style={{ color: 'var(--muted-foreground)', fontSize: 13 }}>Descripción del desafío</span>
+                          <input
+                            type="text"
+                            value={level.challenge}
+                            onChange={(event) => handleLevelChange(game.id, level.label, 'challenge', event.target.value)}
+                            style={{ width: '100%', padding: '10px 12px', borderRadius: 12, border: '1px solid var(--border)', background: 'white' }}
+                          />
+                        </label>
+                        <label style={{ display: 'grid', gap: 8 }}>
+                          <span style={{ color: 'var(--muted-foreground)', fontSize: 13 }}>Notas</span>
+                          <textarea
+                            value={level.notes}
+                            onChange={(event) => handleLevelChange(game.id, level.label, 'notes', event.target.value)}
+                            rows={2}
+                            style={{ width: '100%', padding: '10px 12px', borderRadius: 12, border: '1px solid var(--border)', background: 'white', resize: 'vertical' }}
+                          />
+                        </label>
                       </div>
                     </div>
                   ))}
