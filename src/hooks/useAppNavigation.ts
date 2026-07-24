@@ -3,7 +3,7 @@ import { useCallback, useState } from "react"
 import type { Page } from "@/types/navigation"
 
 const isPage = (page: string): page is Page =>
-  ["home", "assessment", "results", "staff", "profile", "alerts", "reports", "accessibility"].includes(page)
+  ["home", "assessment", "results", "staff", "profile", "alerts", "reports", "accessibility", "settings"].includes(page)
 
 export function useAppNavigation(initialPage: Page = "home") {
   const [page, setPage] = useState<Page>(initialPage)
