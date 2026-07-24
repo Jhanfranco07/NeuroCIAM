@@ -49,8 +49,8 @@ export default function Sidebar({ activePage, open, onClose, onNavigate }: Sideb
         </div>
 
         <div style={{ padding: 12, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-          <button className="sidebar-nav-item" style={{ color: "#5A7089", gap: 10 }}>
-            <Settings size={16} /> Configuración
+          <button className="sidebar-nav-item" style={{ color: "#5A7089", gap: 10 }} onClick={() => onNavigate('settings')}>
+            <Settings size={16} /> Preferencias
           </button>
           <button className="sidebar-nav-item" style={{ color: "#5A7089" }}>
             <LogOut size={16} /> Cerrar sesión
