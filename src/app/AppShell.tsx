@@ -17,6 +17,7 @@ const ProfilePage = lazy(() => import("@/features/profile/ProfilePage"))
 const AlertsPage = lazy(() => import("@/features/alerts/AlertsPage"))
 const ReportsPage = lazy(() => import("@/features/reports/ReportsPage"))
 const AccessibilityPage = lazy(() => import("@/features/accessibility/AccessibilityPage"))
+const SettingsPage = lazy(() => import("@/features/settings/SettingsPage"))
 
 export default function AppShell() {
   const {
@@ -102,6 +103,8 @@ function renderPage(
           onToggleVoiceGuide={toggleVoiceGuide}
         />
       )
+    case "settings":
+      return <SettingsPage />
     default:
       return <HomePage onNavigate={navigate} />
   }

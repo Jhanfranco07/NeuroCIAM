@@ -4,6 +4,7 @@ import {
   ClipboardList,
   FileText,
   Home,
+  Settings,
   User,
   Users,
   Accessibility,
@@ -20,6 +21,7 @@ export const navItems: NavigationItem[] = [
   { id: "alerts", label: "Alertas", icon: Bell, badge: 4 },
   { id: "reports", label: "Reportes", icon: FileText },
   { id: "accessibility", label: "Accesibilidad", icon: Accessibility },
+  { id: "settings", label: "Configuración de juegos", icon: Settings },
 ]
 
 export const pageTitles: Record<Page, PageMeta> = {
@@ -54,5 +56,9 @@ export const pageTitles: Record<Page, PageMeta> = {
   accessibility: {
     title: "Accesibilidad",
     subtitle: "Opciones grandes y claras para adultos mayores",
+  },
+  settings: {
+    title: "Configuración de juegos",
+    subtitle: "Duración y parámetros de cada nivel de evaluación",
   },
 }
