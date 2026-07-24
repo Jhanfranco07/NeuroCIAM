@@ -8,6 +8,7 @@ export type Page =
   | "profile"
   | "alerts"
   | "reports"
+  | "accessibility"
 
 export type NavigateHandler = (page: string) => void
 

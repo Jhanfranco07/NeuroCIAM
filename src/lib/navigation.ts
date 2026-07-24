@@ -6,6 +6,7 @@ import {
   Home,
   User,
   Users,
+  Accessibility,
 } from "lucide-react"
 
 import type { NavigationItem, Page, PageMeta } from "@/types/navigation"
@@ -18,6 +19,7 @@ export const navItems: NavigationItem[] = [
   { id: "profile", label: "Mi Perfil", icon: User },
   { id: "alerts", label: "Alertas", icon: Bell, badge: 4 },
   { id: "reports", label: "Reportes", icon: FileText },
+  { id: "accessibility", label: "Accesibilidad", icon: Accessibility },
 ]
 
 export const pageTitles: Record<Page, PageMeta> = {
@@ -48,5 +50,9 @@ export const pageTitles: Record<Page, PageMeta> = {
   reports: {
     title: "Reportes",
     subtitle: "Dashboard ejecutivo y exportación de datos",
+  },
+  accessibility: {
+    title: "Accesibilidad",
+    subtitle: "Opciones grandes y claras para adultos mayores",
   },
 }

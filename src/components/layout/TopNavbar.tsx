@@ -1,4 +1,4 @@
-import { Bell, Menu, Search, X } from "lucide-react"
+import { Accessibility, Bell, Menu, Search, X } from "lucide-react"
 
 import type { NavigateHandler, PageMeta } from "@/types/navigation"
 

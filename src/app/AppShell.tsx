@@ -16,13 +16,26 @@ const StaffDashboardPage = lazy(() => import("@/features/staff/StaffDashboardPag
 const ProfilePage = lazy(() => import("@/features/profile/ProfilePage"))
 const AlertsPage = lazy(() => import("@/features/alerts/AlertsPage"))
 const ReportsPage = lazy(() => import("@/features/reports/ReportsPage"))
+const AccessibilityPage = lazy(() => import("@/features/accessibility/AccessibilityPage"))
 
 export default function AppShell() {
-  const { navigate, page, setSidebarOpen, showAssessmentToast, sidebarOpen } = useAppNavigation()
+  const {
+    navigate,
+    page,
+    setSidebarOpen,
+    showAssessmentToast,
+    sidebarOpen,
+    largeText,
+    highContrast,
+    voiceGuide,
+    toggleLargeText,
+    toggleHighContrast,
+    toggleVoiceGuide,
+  } = useAppNavigation()
   const currentPage = pageTitles[page]
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }}>
+    <div className={`app-shell ${sidebarOpen ? "sidebar-open" : ""} ${largeText ? "large-text" : ""} ${highContrast ? "high-contrast" : ""}`} style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }}>
       <Sidebar
         activePage={page}
         onClose={() => setSidebarOpen(false)}
@@ -30,7 +43,7 @@ export default function AppShell() {
         open={sidebarOpen}
       />
 
-      <div className="main-content">
+      <div className={`main-content ${sidebarOpen ? "sidebar-open" : ""}`}>
         <TopNavbar
           currentPage={currentPage}
           onNavigate={navigate}
@@ -41,10 +54,10 @@ export default function AppShell() {
         <PageHeader currentPage={currentPage} onNavigate={navigate} page={page} />
 
         <main style={{ flex: 1 }}>
-          <Suspense fallback={<LoadingState />}>{renderPage(page, navigate)}</Suspense>
+          <Suspense fallback={<LoadingState />}>{renderPage(page, navigate, largeText, highContrast, voiceGuide, toggleLargeText, toggleHighContrast, toggleVoiceGuide)}</Suspense>
         </main>
 
-        <AppFooter />
+        <AppFooter onNavigate={navigate} />
       </div>
 
       {showAssessmentToast && <AssessmentToast />}
@@ -52,7 +65,16 @@ export default function AppShell() {
   )
 }
 
-function renderPage(page: string, navigate: (page: string) => void) {
+function renderPage(
+  page: string,
+  navigate: (page: string) => void,
+  largeText: boolean,
+  highContrast: boolean,
+  voiceGuide: boolean,
+  toggleLargeText: () => void,
+  toggleHighContrast: () => void,
+  toggleVoiceGuide: () => void,
+) {
   switch (page) {
     case "home":
       return <HomePage onNavigate={navigate} />
@@ -68,6 +90,18 @@ function renderPage(page: string, navigate: (page: string) => void) {
       return <AlertsPage />
     case "reports":
       return <ReportsPage />
+    case "accessibility":
+      return (
+        <AccessibilityPage
+          onNavigate={navigate}
+          largeText={largeText}
+          highContrast={highContrast}
+          voiceGuide={voiceGuide}
+          onToggleLargeText={toggleLargeText}
+          onToggleHighContrast={toggleHighContrast}
+          onToggleVoiceGuide={toggleVoiceGuide}
+        />
+      )
     default:
       return <HomePage onNavigate={navigate} />
   }
