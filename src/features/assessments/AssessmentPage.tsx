@@ -14,24 +14,91 @@ const gameList = [
   { id: 'attention', label: 'Atención Visual', desc: 'Encuentre el elemento diferente en la grilla', icon: Eye, color: '#F59E0B', code: 'AV' },
 ]
 
-const memoryImages = ['Casa', 'Flor', 'Llave', 'Sol', 'Libro', 'Taza', 'Luna', 'Manzana']
-const sequenceQuestions = [
-  { question: '2, 4, 6, 8, ___', options: ['9', '10', '11', '12'], answer: '10' },
-  { question: '1, 3, 9, 27, ___', options: ['54', '72', '81', '90'], answer: '81' },
-]
-const temporalQuestions = [
+type Challenge = {
+  prompt: string
+  options: string[]
+  answer: string
+  display?: string[]
+  grid?: string[]
+  questionText?: string
+  detail?: string
+}
+
+const memoryChallenges: Challenge[] = [
   {
-    question: '¿En qué estación del año estamos?',
-    options: ['Primavera', 'Verano', 'Otoño', 'Invierno'],
-    answer: 'Invierno',
+    prompt: 'Memorice estas 4 imágenes por 3 segundos',
+    display: ['Casa', 'Flor', 'Llave', 'Sol'],
+    options: ['Casa', 'Flor', 'Llave', 'Sol', 'Luna', 'Libro'],
+    answer: 'Sol',
+    detail: 'Observe bien los cuatro elementos antes de responder',
   },
   {
-    question: '¿Cuál es el mes actual?',
-    options: ['Mayo', 'Junio', 'Julio', 'Agosto'],
-    answer: 'Julio',
+    prompt: '¿Cuál de estas imágenes estaba en la tarjeta?',
+    display: ['Manzana', 'Zapato', 'Reloj', 'Gato'],
+    options: ['Manzana', 'Zapato', 'Reloj', 'Gato', 'Silla', 'Sombrero'],
+    answer: 'Reloj',
+    detail: 'Recuerde la orientación y el color de cada figura',
+  },
+  {
+    prompt: 'Memorice estas 4 imágenes por 3 segundos',
+    display: ['Libro', 'Taza', 'Luna', 'Avión'],
+    options: ['Libro', 'Taza', 'Luna', 'Avión', 'Carta', 'Manzana'],
+    answer: 'Luna',
+    detail: 'Concéntrese en los objetos que aparecen juntos',
+  },
+  {
+    prompt: '¿Cuál imagen vio hace un momento?',
+    display: ['Reloj', 'Sol', 'Llave', 'Pez'],
+    options: ['Reloj', 'Sol', 'Llave', 'Pez', 'Flor', 'Casa'],
+    answer: 'Pez',
+    detail: 'Use su memoria visual para seleccionar la respuesta correcta',
   },
 ]
-const attentionGrid = ['Azul', 'Azul', 'Azul', 'Azul', 'Azul', 'Azul', 'Verde', 'Azul', 'Azul', 'Azul', 'Azul', 'Azul']
+
+const sequenceQuestions: Challenge[] = [
+  { prompt: 'Complete la secuencia', questionText: '2, 4, 6, 8, ___', options: ['9', '10', '11', '12'], answer: '10', detail: 'Siga el patrón lógico de números pares.' },
+  { prompt: 'Complete la secuencia', questionText: '1, 3, 9, 27, ___', options: ['54', '72', '81', '90'], answer: '81', detail: 'Cada número se multiplica por el siguiente.' },
+  { prompt: 'Complete la secuencia', questionText: '5, 8, 11, 14, ___', options: ['16', '17', '18', '19'], answer: '17', detail: 'Los números aumentan de tres en tres.' },
+  { prompt: 'Complete la secuencia', questionText: '3, 6, 12, 24, ___', options: ['30', '36', '48', '54'], answer: '48', detail: 'Cada número se duplica.' },
+]
+
+const temporalQuestions: Challenge[] = [
+  { prompt: '¿En qué estación del año estamos?', options: ['Primavera', 'Verano', 'Otoño', 'Invierno'], answer: 'Invierno', detail: 'Revise la fecha actual y el clima.', },
+  { prompt: '¿Cuál es el mes actual?', options: ['Mayo', 'Junio', 'Julio', 'Agosto'], answer: 'Julio', detail: 'Recuerde el mes en curso.', },
+  { prompt: '¿Qué día de la semana viene después de hoy?', options: ['Lunes', 'Martes', 'Miércoles', 'Domingo'], answer: 'Martes', detail: 'Use la secuencia del calendario.', },
+  { prompt: 'Si hoy es jueves, ¿qué día será pasado mañana?', options: ['Viernes', 'Sábado', 'Domingo', 'Lunes'], answer: 'Sábado', detail: 'Cuente dos días hacia adelante.', },
+]
+
+const attentionChallenges: (Challenge & { grid: string[] })[] = [
+  {
+    prompt: 'Encuentre el elemento diferente',
+    grid: ['Azul', 'Azul', 'Azul', 'Azul', 'Azul', 'Azul', 'Verde', 'Azul', 'Azul', 'Azul', 'Azul', 'Azul'],
+    options: ['Azul', 'Verde'],
+    answer: 'Verde',
+    detail: 'Sólo uno de los elementos cambia de color.',
+  },
+  {
+    prompt: '¿Cuál figura es distinta?',
+    grid: ['○', '○', '○', '○', '○', '○', '●', '○', '○', '○', '○', '○'],
+    options: ['○', '●'],
+    answer: '●',
+    detail: 'Solo una figura tiene una forma diferente.',
+  },
+  {
+    prompt: 'Encuentre el objeto único',
+    grid: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '☀️', '⭐', '⭐', '⭐', '⭐', '⭐'],
+    options: ['⭐', '☀️'],
+    answer: '☀️',
+    detail: 'Busque el elemento que se destaca.',
+  },
+  {
+    prompt: 'Seleccione el color que no pertenece',
+    grid: ['Rojo', 'Rojo', 'Rojo', 'Rojo', 'Naranja', 'Rojo', 'Rojo', 'Rojo', 'Rojo', 'Rojo', 'Rojo', 'Rojo'],
+    options: ['Rojo', 'Naranja'],
+    answer: 'Naranja',
+    detail: 'Identifique el color diferente.',
+  },
+]
 
 export default function Assessment({ onNavigate }: AssessmentProps) {
   const [phase, setPhase] = useState<'select' | 'game' | 'done'>('select')
@@ -41,9 +108,10 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
   const [selected, setSelected] = useState<string | null>(null)
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
   const [seconds, setSeconds] = useState(0)
-  const [showMemory, setShowMemory] = useState(true)
-  const [memShown, setMemShown] = useState<string[]>([])
+  const [showMemory, setShowMemory] = useState(false)
+  const [currentChallenge, setCurrentChallenge] = useState<Challenge | null>(null)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const totalSteps = 4
 
   useEffect(() => {
@@ -53,9 +121,25 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
     }
   }, [phase])
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current)
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
   const formatTime = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 
+  const getChallenge = (game: GameType, index: number) => {
+    if (game === 'memory') return memoryChallenges[index]
+    if (game === 'sequence') return sequenceQuestions[index]
+    if (game === 'temporal') return temporalQuestions[index]
+    if (game === 'attention') return attentionChallenges[index]
+    return sequenceQuestions[index]
+  }
+
   const startGame = (id: GameType) => {
+    const nextChallenge = getChallenge(id, 0)
     setActiveGame(id)
     setPhase('game')
     setStep(0)
@@ -63,28 +147,39 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
     setSeconds(0)
     setSelected(null)
     setFeedback(null)
+    setCurrentChallenge(nextChallenge)
+    setShowMemory(id === 'memory')
     if (id === 'memory') {
-      const shown = memoryImages.slice(0, 4)
-      setMemShown(shown)
-      setShowMemory(true)
-      setTimeout(() => setShowMemory(false), 3000)
+      timeoutRef.current = setTimeout(() => setShowMemory(false), 2800)
     }
   }
 
-  const handleAnswer = (option: string, correct: string) => {
-    if (selected) return
+  const advanceStep = (nextStep: number) => {
+    const nextChallenge = getChallenge(activeGame, nextStep)
+    setCurrentChallenge(nextChallenge)
+    setSelected(null)
+    setFeedback(null)
+    setStep(nextStep)
+    setShowMemory(activeGame === 'memory')
+    if (activeGame === 'memory') {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(() => setShowMemory(false), 2800)
+    }
+  }
+
+  const handleAnswer = (option: string) => {
+    if (selected || !currentChallenge) return
     setSelected(option)
-    const isCorrect = option === correct
+    const isCorrect = option === currentChallenge.answer
     setFeedback(isCorrect ? 'correct' : 'incorrect')
     if (isCorrect) setScore(s => s + 25)
-    setTimeout(() => {
+
+    timeoutRef.current = setTimeout(() => {
       if (step + 1 >= totalSteps) {
         setPhase('done')
         if (timerRef.current) clearInterval(timerRef.current)
       } else {
-        setStep(s => s + 1)
-        setSelected(null)
-        setFeedback(null)
+        advanceStep(step + 1)
       }
     }, 1200)
   }
@@ -126,21 +221,26 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
           </div>
 
           <div className="assessment-grid">
-            {gameList.map((game) => (
-              <button
-                key={game.id}
-                className="game-option"
-                style={{ minHeight: 160, cursor: 'pointer' }}
-                onClick={() => startGame(game.id as GameType)}
-              >
-                <div style={{ width: 48, height: 48, borderRadius: 14, background: game.color + '18', color: game.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>{game.code}</div>
-                <div>
-                  <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--foreground)', margin: '0 0 4px' }}>{game.label}</p>
-                  <p style={{ fontSize: 14, color: 'var(--muted-foreground)', margin: 0, lineHeight: 1.4 }}>{game.desc}</p>
-                </div>
-                <span className="badge" style={{ background: game.color + '18', color: game.color }}>Iniciar</span>
-              </button>
-            ))}
+            {gameList.map((game) => {
+              const Icon = game.icon
+              return (
+                <button
+                  key={game.id}
+                  className="game-option"
+                  style={{ minHeight: 160, cursor: 'pointer' }}
+                  onClick={() => startGame(game.id as GameType)}
+                >
+                  <div style={{ width: 56, height: 56, borderRadius: 18, background: game.color + '12', color: game.color, display: 'grid', placeItems: 'center' }}>
+                    <Icon size={24} />
+                  </div>
+                  <div>
+                    <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--foreground)', margin: '0 0 4px' }}>{game.label}</p>
+                    <p style={{ fontSize: 14, color: 'var(--muted-foreground)', margin: 0, lineHeight: 1.5 }}>{game.desc}</p>
+                  </div>
+                  <span className="badge" style={{ background: game.color + '18', color: game.color }}>Iniciar</span>
+                </button>
+              )
+            })}
           </div>
 
           <div className="card" style={{ padding: '20px 24px', marginTop: 24, background: '#EBF3FF', border: '1px solid #BFDBFE' }}>
@@ -197,59 +297,73 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
     )
   }
 
-  // Game phase
   const renderGame = () => {
+    if (!currentChallenge) return null
+    const detail = currentChallenge.detail ?? ''
+
     if (activeGame === 'memory') {
-      if (showMemory) {
-        return (
-          <div style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 24 }}>Memorice estas imágenes (3 segundos)</p>
-            <div className="assessment-options-grid" style={{ maxWidth: 400 }}>
-              {memShown.map((img, i) => (
-                <div key={i} style={{ fontSize: 20, fontWeight: 800, textAlign: 'center', padding: 18, borderRadius: 16, background: 'var(--secondary)', border: '2px solid var(--border)' }}>
-                  {img}
-                </div>
-              ))}
-            </div>
-          </div>
-        )
-      }
-      const distractors = memoryImages.filter(x => !memShown.includes(x))
-      const allOptions = [...memShown, distractors[0], distractors[1]].sort(() => Math.random() - 0.5).slice(0, 6)
+      const options = currentChallenge.options
       return (
         <div style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>¿Cuáles imágenes vio antes?</p>
-          <p style={{ color: 'var(--muted-foreground)', marginBottom: 24 }}>Seleccione las 4 imágenes que memorizo</p>
-          <div className="assessment-options-grid">
-            {allOptions.map((img, i) => {
-              const isCorrect = memShown.includes(img)
-              const cls = selected && img === selected
-                ? (isCorrect ? 'game-option correct' : 'game-option incorrect')
-                : 'game-option'
-              return (
-                <button key={i} className={cls} onClick={() => handleAnswer(img, memShown[0])}>
-                  <span style={{ fontSize: 18, fontWeight: 800 }}>{img}</span>
-                </button>
-              )
-            })}
-          </div>
+          {showMemory ? (
+            <>
+              <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 24 }}>{currentChallenge.prompt}</p>
+              <div className="assessment-options-grid" style={{ maxWidth: 460, margin: '0 auto' }}>
+                {currentChallenge.display?.map((item, index) => (
+                  <div
+                    key={index}
+                    style={{ fontSize: 20, fontWeight: 800, textAlign: 'center', padding: 18, borderRadius: 18, background: 'var(--secondary)', border: '1px solid var(--border)' }}
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>¿Cuál imagen vio antes?</p>
+              <p style={{ color: 'var(--muted-foreground)', marginBottom: 20 }}>{detail}</p>
+              <div className="assessment-options-grid" style={{ maxWidth: 520, margin: '0 auto' }}>
+                {options.map((option) => {
+                  const cls = selected
+                    ? option === currentChallenge.answer
+                      ? 'game-option correct'
+                      : option === selected
+                        ? 'game-option incorrect'
+                        : 'game-option'
+                    : 'game-option'
+                  return (
+                    <button key={option} className={cls} onClick={() => handleAnswer(option)}>
+                      <span style={{ fontSize: 18, fontWeight: 800 }}>{option}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </>
+          )}
         </div>
       )
     }
 
     if (activeGame === 'sequence') {
-      const q = sequenceQuestions[step % sequenceQuestions.length]
       return (
-        <div style={{ textAlign: 'center', maxWidth: 500, margin: '0 auto' }}>
-          <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Complete la secuencia</p>
-          <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: 4, margin: '24px 0', color: 'var(--primary)' }}>{q.question}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
-            {q.options.map((opt) => {
+        <div style={{ textAlign: 'center', maxWidth: 540, margin: '0 auto' }}>
+          <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{currentChallenge.prompt}</p>
+          <p style={{ color: 'var(--muted-foreground)', marginBottom: 20 }}>{detail}</p>
+          <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: 4, margin: '0 auto 24px', maxWidth: 420, color: 'var(--primary)' }}>
+            {currentChallenge.questionText}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
+            {currentChallenge.options.map((opt) => {
               const cls = selected
-                ? opt === q.answer ? 'game-option correct' : (opt === selected ? 'game-option incorrect' : 'game-option')
+                ? opt === currentChallenge.answer
+                  ? 'game-option correct'
+                  : opt === selected
+                    ? 'game-option incorrect'
+                    : 'game-option'
                 : 'game-option'
               return (
-                <button key={opt} className={cls} onClick={() => handleAnswer(opt, q.answer)}>
+                <button key={opt} className={cls} onClick={() => handleAnswer(opt)}>
                   <span style={{ fontSize: 28, fontWeight: 700 }}>{opt}</span>
                 </button>
               )
@@ -260,18 +374,22 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
     }
 
     if (activeGame === 'temporal') {
-      const q = temporalQuestions[step % temporalQuestions.length]
       return (
-        <div style={{ textAlign: 'center', maxWidth: 500, margin: '0 auto' }}>
-          <p style={{ fontSize: 22, fontWeight: 700, marginBottom: 28 }}>{q.question}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
-            {q.options.map((opt) => {
+        <div style={{ textAlign: 'center', maxWidth: 540, margin: '0 auto' }}>
+          <p style={{ fontSize: 22, fontWeight: 700, marginBottom: 16 }}>{currentChallenge.prompt}</p>
+          <p style={{ color: 'var(--muted-foreground)', marginBottom: 22 }}>{detail}</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
+            {currentChallenge.options.map((opt) => {
               const cls = selected
-                ? opt === q.answer ? 'game-option correct' : (opt === selected ? 'game-option incorrect' : 'game-option')
+                ? opt === currentChallenge.answer
+                  ? 'game-option correct'
+                  : opt === selected
+                    ? 'game-option incorrect'
+                    : 'game-option'
                 : 'game-option'
               return (
-                <button key={opt} className={cls} style={{ fontSize: 18, fontWeight: 600 }} onClick={() => handleAnswer(opt, q.answer)}>
-                  {opt}
+                <button key={opt} className={cls} onClick={() => handleAnswer(opt)}>
+                  <span style={{ fontSize: 18, fontWeight: 600 }}>{opt}</span>
                 </button>
               )
             })}
@@ -280,22 +398,23 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
       )
     }
 
-    if (activeGame === 'attention') {
-      const targetIndex = 6
+    if (activeGame === 'attention' && 'grid' in currentChallenge) {
       return (
         <div style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Encuentre el elemento diferente</p>
-          <p style={{ color: 'var(--muted-foreground)', marginBottom: 24 }}>Toque el emoji que es distinto a los demás</p>
-          <div className="assessment-options-grid">
-            {attentionGrid.map((cell, i) => {
-              const isTarget = i === targetIndex
+          <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{currentChallenge.prompt}</p>
+          <p style={{ color: 'var(--muted-foreground)', marginBottom: 20 }}>{detail}</p>
+          <div className="assessment-options-grid" style={{ marginBottom: 24 }}>
+            {currentChallenge.grid.map((cell, index) => {
               const cls = selected
-                ? isTarget ? 'game-option correct' : (selected === String(i) ? 'game-option incorrect' : 'game-option')
+                ? cell === currentChallenge.answer
+                  ? 'game-option correct'
+                  : cell === selected
+                    ? 'game-option incorrect'
+                    : 'game-option'
                 : 'game-option'
               return (
-                <button key={i} className={cls} style={{ minHeight: 60, padding: 8 }}
-                  onClick={() => handleAnswer(String(i), String(targetIndex))}>
-                  <span style={{ fontSize: 16, fontWeight: 800, color: isTarget ? '#16A97A' : '#1A6EE3' }}>{cell}</span>
+                <button key={`${cell}-${index}`} className={cls} style={{ minHeight: 72, padding: 12 }} onClick={() => handleAnswer(cell)}>
+                  <span style={{ fontSize: 22, fontWeight: 800 }}>{cell}</span>
                 </button>
               )
             })}
@@ -303,6 +422,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
         </div>
       )
     }
+
     return null
   }
 
@@ -313,19 +433,18 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
       <div style={{ maxWidth: 700, margin: '0 auto' }}>
         {/* Header bar */}
         <div className="card assessment-game-header">
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: (currentGame?.color || '#1A6EE3') + '18', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ fontSize: 16, fontWeight: 800, color: currentGame?.color || '#1A6EE3' }}>{currentGame?.code}</span>
+          <div style={{ width: 52, height: 52, borderRadius: 18, background: (currentGame?.color || '#1A6EE3') + '15', display: 'grid', placeItems: 'center' }}>
+            <span style={{ fontSize: 16, fontWeight: 800, color: currentGame?.color || '#1A6EE3' }}>{currentGame?.code}</span>
           </div>
-          <div style={{ flex: 1 }}>
-            <p style={{ fontWeight: 700, fontSize: 17, margin: 0 }}>{currentGame?.label}</p>
-            <p style={{ fontSize: 13, color: 'var(--muted-foreground)', margin: '2px 0 0' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <p style={{ fontWeight: 800, fontSize: 18, margin: 0 }}>{currentGame?.label}</p>
+            <p style={{ fontSize: 13, color: 'var(--muted-foreground)', margin: '4px 0 0', lineHeight: 1.5 }}>
               Pregunta {step + 1} de {totalSteps}
             </p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'var(--muted)', borderRadius: 8, padding: '8px 14px' }}>
-            <Clock size={15} color="#5A7089" />
-            <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 18, color: 'var(--foreground)' }}>
-              {formatTime(seconds)}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(236,239,245,0.8)', borderRadius: 12, padding: '10px 16px' }}>
+            <Clock size={16} color="#5A7089" />
+            <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 16, color: 'var(--foreground)' }}>
             </span>
           </div>
         </div>
@@ -369,7 +488,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
         )}
 
         {/* Game area */}
-        <div className="glass-card" style={{ padding: 40 }}>
+        <div className="glass-card question-transition" key={`${activeGame}-${step}`} style={{ padding: 40 }}>
           {renderGame()}
         </div>
 
