@@ -60,7 +60,7 @@ const heatColor = (v: number) => {
 
 export default function Reports() {
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Executive KPIs */}
       <div className="card" style={{ padding: 28, marginBottom: 24 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
@@ -77,7 +77,7 @@ export default function Reports() {
             </button>
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+        <div className="reports-kpis-grid">
           {kpis.map((k) => (
             <div key={k.label} style={{ padding: '18px 20px', borderRadius: 12, background: 'var(--muted)', border: '1px solid var(--border)' }}>
               <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
@@ -93,7 +93,7 @@ export default function Reports() {
       </div>
 
       {/* Charts row */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
+      <div className="reports-charts-grid">
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Tendencia mensual</p>
           <h3 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 20px' }}>Evolución del puntaje promedio</h3>
@@ -127,7 +127,7 @@ export default function Reports() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 24, marginBottom: 24 }}>
+      <div className="reports-bottom-grid">
         {/* Heatmap */}
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Mapa de calor</p>

@@ -54,9 +54,9 @@ interface ResultsProps {
 
 export default function Results({ onNavigate }: ResultsProps) {
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Score hero */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 24, marginBottom: 32 }}>
+      <div className="results-hero-grid">
         <div className="card" style={{ padding: 36 }}>
           <p className="section-label">Última Evaluación - 24 Julio 2026</p>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 24, marginBottom: 24 }}>
@@ -72,7 +72,7 @@ export default function Results({ onNavigate }: ResultsProps) {
               <p style={{ fontSize: 14, color: 'var(--muted-foreground)', margin: 0 }}>Mejor resultado del año</p>
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+          <div className="reports-kpis-grid">
             {[
               { label: 'Tiempo total', value: '12:34', icon: Clock },
               { label: 'Nivel cognitivo', value: 'Normal', icon: Brain },
@@ -119,7 +119,7 @@ export default function Results({ onNavigate }: ResultsProps) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 24, marginBottom: 24 }}>
+      <div className="results-side-grid">
         {/* Evolution chart */}
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Evolución Histórica</p>

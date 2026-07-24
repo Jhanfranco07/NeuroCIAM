@@ -35,20 +35,13 @@ interface HomeProps {
 
 export default function Home({ onNavigate }: HomeProps) {
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Welcome banner */}
       <div
-        className="glass-card"
+        className="glass-card hero-banner"
         style={{
           background: 'linear-gradient(135deg, #0F1C2E 0%, #1A3A5C 60%, #1A6EE3 100%)',
           border: 'none',
-          padding: '36px 40px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 24,
-          flexWrap: 'wrap',
-          marginBottom: 32,
         }}
       >
         <div>
@@ -64,7 +57,7 @@ export default function Home({ onNavigate }: HomeProps) {
           <p style={{ fontSize: 17, color: '#9DB8D4', marginTop: 8, maxWidth: 480 }}>
             Hoy es jueves 24 de julio. Su próxima evaluación cognitiva está programada para mañana.
           </p>
-          <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div className="hero-actions">
             <button className="btn-primary" onClick={() => onNavigate('assessment')} style={{ fontSize: 18, padding: '16px 36px' }}>
               <Brain size={22} />
               Iniciar Evaluación
@@ -76,20 +69,9 @@ export default function Home({ onNavigate }: HomeProps) {
           </div>
         </div>
         {/* Cognitive score ring */}
-        <div style={{ textAlign: 'center', flexShrink: 0 }}>
-          <div style={{
-            width: 150, height: 150,
-            borderRadius: '50%',
-            background: 'conic-gradient(#16A97A 0% 78%, rgba(255,255,255,0.1) 78% 100%)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            position: 'relative',
-            boxShadow: '0 0 40px rgba(22,169,122,0.3)',
-          }}>
-            <div style={{
-              width: 120, height: 120, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #1A2E45, #0F1C2E)',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-            }}>
+        <div className="hero-score-ring">
+          <div className="hero-score-outer">
+            <div className="hero-score-inner">
               <span style={{ fontSize: 36, fontWeight: 800, color: '#FFFFFF', lineHeight: 1 }}>78</span>
               <span style={{ fontSize: 12, color: '#9DB8D4', fontWeight: 600 }}>/ 100</span>
             </div>
@@ -99,7 +81,7 @@ export default function Home({ onNavigate }: HomeProps) {
       </div>
 
       {/* Quick stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
+      <div className="stats-grid">
         {quickStats.map((stat) => (
           <div key={stat.label} className="stat-card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
@@ -118,7 +100,7 @@ export default function Home({ onNavigate }: HomeProps) {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: 24 }}>
+      <div className="dashboard-grid">
         {/* Weekly trend chart */}
         <div className="card" style={{ padding: 28 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>

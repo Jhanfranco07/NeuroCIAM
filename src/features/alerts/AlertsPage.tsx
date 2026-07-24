@@ -119,9 +119,9 @@ export default function Alerts() {
   const low = alertsData.filter(a => a.priority === 'Baja').length
 
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Summary strip */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
+      <div className="stats-grid">
         {[
           { label: 'Sin leer', value: unread, color: '#1A6EE3', bg: '#EBF3FF' },
           { label: 'Prioridad Alta', value: high, color: '#E53935', bg: '#FEF2F2' },
@@ -138,7 +138,7 @@ export default function Alerts() {
       </div>
 
       {/* Filter tabs */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 24, flexWrap: 'wrap' }}>
         {(['Todos', 'Alta', 'Media', 'Baja'] as const).map((f) => (
           <button
             key={f}

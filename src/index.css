@@ -449,7 +449,276 @@ body {
   z-index: 40;
 }
 
+.nav-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 46, 0.36);
+  z-index: 45;
+}
+
+.page-shell {
+  padding: 0 40px 40px;
+}
+
+.hero-banner {
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-score-ring {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hero-score-outer {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#16A97A 0% 78%, rgba(255,255,255,0.1) 78% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 40px rgba(22,169,122,0.3);
+}
+
+.hero-score-inner {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1A2E45, #0F1C2E);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+}
+
+.assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.assessment-info-bar {
+  padding: 16px 24px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.assessment-game-header {
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.assessment-options-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.assessment-options-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 500px;
+}
+
+.reports-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.reports-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.reports-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.results-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.results-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.results-side-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.top-navbar__breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.top-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 /* Responsive */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-grid,
+  .reports-charts-grid,
+  .reports-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+  .reports-kpis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .assessment-grid {
+    grid-template-columns: 1fr;
+  }
+  .assessment-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+  }
+  .top-navbar__actions .top-search {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding: 0 16px 24px;
+  }
+  .hero-banner {
+    padding: 24px 20px;
+  }
+  .hero-actions {
+    flex-direction: column;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+  .stats-grid,
+  .reports-kpis-grid,
+  .assessment-options-grid,
+  .assessment-options-grid-2,
+  .results-domain-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-hero-grid,
+  .results-side-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-navbar {
+    padding: 0 16px;
+    height: auto;
+    min-height: 64px;
+  }
+  .top-navbar__breadcrumbs {
+    font-size: 13px;
+  }
+  .top-navbar__actions {
+    gap: 8px;
+  }
+  .top-navbar__actions .nav-icon-button {
+    padding: 8px;
+  }
+  .page-header {
+    padding: 20px 16px 0;
+  }
+  .assessment-info-bar,
+  .assessment-game-header {
+    padding: 14px 16px;
+  }
+  .hero-score-ring {
+    width: 100%;
+  }
+  .hero-score-outer {
+    width: 120px;
+    height: 120px;
+  }
+  .hero-score-inner {
+    width: 96px;
+    height: 96px;
+  }
+  .card,
+  .glass-card {
+    border-radius: 14px;
+  }
+  .sidebar {
+    width: min(88vw, 320px);
+  }
+}
+
 @media (max-width: 1024px) {
   .sidebar {
     transform: translateX(-260px);

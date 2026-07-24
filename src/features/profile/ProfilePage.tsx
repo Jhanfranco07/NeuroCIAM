@@ -33,7 +33,7 @@ const moodLabel = (v: number) => ['Bajo', 'Regular', 'Estable', 'Bueno', 'Muy bu
 
 export default function Profile() {
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Profile header */}
       <div className="card" style={{ padding: 36, marginBottom: 24, display: 'flex', alignItems: 'flex-start', gap: 28, flexWrap: 'wrap' }}>
         <div style={{
@@ -86,7 +86,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
+      <div className="reports-charts-grid">
         {/* Score evolution */}
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Evolución cognitiva</p>
@@ -136,7 +136,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 24 }}>
+      <div className="results-side-grid">
         {/* Evaluation history timeline */}
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Historial de evaluaciones</p>

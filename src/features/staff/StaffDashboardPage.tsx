@@ -76,9 +76,9 @@ export default function StaffDashboard({ onNavigate }: StaffProps) {
   })
 
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       {/* Top stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
+      <div className="stats-grid">
         {topStats.map((stat) => (
           <div key={stat.label} className="stat-card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
@@ -98,7 +98,7 @@ export default function StaffDashboard({ onNavigate }: StaffProps) {
       </div>
 
       {/* Charts row */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 24, marginBottom: 24 }}>
+      <div className="reports-bottom-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr) 320px' }}>
         <div className="card" style={{ padding: 28 }}>
           <p className="section-label">Actividad mensual</p>
           <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 24px' }}>Evaluaciones y alertas por mes</h3>

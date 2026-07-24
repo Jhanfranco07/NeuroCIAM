@@ -93,7 +93,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
 
   if (phase === 'select') {
     return (
-      <div style={{ padding: '0 40px 40px' }}>
+      <div className="page-shell">
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <div style={{ width: 72, height: 72, borderRadius: 20, background: 'linear-gradient(135deg, #1A6EE3, #16A97A)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
@@ -106,7 +106,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
           </div>
 
           {/* Difficulty & info bar */}
-          <div className="card" style={{ padding: '16px 24px', marginBottom: 28, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+          <div className="card assessment-info-bar">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Zap size={16} color="#F59E0B" />
               <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--foreground)' }}>Dificultad adaptativa</span>
@@ -125,7 +125,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
             <span className="badge badge-info">Nivel: Intermedio</span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+          <div className="assessment-grid">
             {gameList.map((game) => (
               <button
                 key={game.id}
@@ -159,7 +159,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
     const level = finalScore >= 75 ? 'Normal' : finalScore >= 50 ? 'Leve' : 'Bajo'
     const levelColor = finalScore >= 75 ? '#16A97A' : finalScore >= 50 ? '#F59E0B' : '#E53935'
     return (
-      <div style={{ padding: '0 40px 40px' }}>
+      <div className="page-shell">
         <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
           <CheckCircle2 size={72} color="#16A97A" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: 30, fontWeight: 800, margin: '0 0 8px' }}>¡Evaluación Completada!</h2>
@@ -173,7 +173,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
             <span className="badge" style={{ background: levelColor + '18', color: levelColor, fontSize: 16, padding: '8px 20px', margin: '0 auto', display: 'inline-flex' }}>
               Nivel Cognitivo: {level}
             </span>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 24 }}>
+            <div className="assessment-options-grid assessment-options-grid-2" style={{ marginTop: 24, maxWidth: '100%' }}>
               <div style={{ padding: '14px', borderRadius: 10, background: 'var(--muted)', textAlign: 'center' }}>
                 <p style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{formatTime(seconds)}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted-foreground)', margin: '4px 0 0' }}>Tiempo total</p>
@@ -204,7 +204,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
         return (
           <div style={{ textAlign: 'center' }}>
             <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 24 }}>Memorice estas imágenes (3 segundos)</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, maxWidth: 400, margin: '0 auto' }}>
+            <div className="assessment-options-grid" style={{ maxWidth: 400 }}>
               {memShown.map((img, i) => (
                 <div key={i} style={{ fontSize: 20, fontWeight: 800, textAlign: 'center', padding: 18, borderRadius: 16, background: 'var(--secondary)', border: '2px solid var(--border)' }}>
                   {img}
@@ -220,7 +220,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
         <div style={{ textAlign: 'center' }}>
           <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>¿Cuáles imágenes vio antes?</p>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: 24 }}>Seleccione las 4 imágenes que memorizo</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, maxWidth: 480, margin: '0 auto' }}>
+          <div className="assessment-options-grid">
             {allOptions.map((img, i) => {
               const isCorrect = memShown.includes(img)
               const cls = selected && img === selected
@@ -286,7 +286,7 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
         <div style={{ textAlign: 'center' }}>
           <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Encuentre el elemento diferente</p>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: 24 }}>Toque el emoji que es distinto a los demás</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, maxWidth: 320, margin: '0 auto' }}>
+          <div className="assessment-options-grid">
             {attentionGrid.map((cell, i) => {
               const isTarget = i === targetIndex
               const cls = selected
@@ -309,10 +309,10 @@ export default function Assessment({ onNavigate }: AssessmentProps) {
   const currentGame = gameList.find(g => g.id === activeGame)
 
   return (
-    <div style={{ padding: '0 40px 40px' }}>
+    <div className="page-shell">
       <div style={{ maxWidth: 700, margin: '0 auto' }}>
         {/* Header bar */}
-        <div className="card" style={{ padding: '16px 24px', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div className="card assessment-game-header">
           <div style={{ width: 44, height: 44, borderRadius: 12, background: (currentGame?.color || '#1A6EE3') + '18', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ fontSize: 16, fontWeight: 800, color: currentGame?.color || '#1A6EE3' }}>{currentGame?.code}</span>
           </div>
