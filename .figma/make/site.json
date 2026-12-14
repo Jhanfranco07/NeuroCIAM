@@ -1,15 +1,15 @@
 {
   "title": "NeuroCIAM",
-  "description": "Plataforma para apoyo al CIAM en detección temprana de cambios cognitivos",
+  "description": "Actividades cortas de memoria para personas mayores y un panel claro para el equipo del CIAM. Demostración con datos ficticios.",
   "language": "es",
   "robots": {
     "index": true
   },
   "icons": {
-    "icon": ""
+    "icon": "/favicon.svg"
   },
   "openGraph": {
-    "image": ""
+    "image": "https://neuro-ciam.vercel.app/portada.jpg"
   },
   "analytics": {
     "googleAnalyticsId": ""

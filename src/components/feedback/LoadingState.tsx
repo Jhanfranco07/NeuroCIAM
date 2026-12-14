@@ -1,8 +1,8 @@
 export default function LoadingState() {
   return (
-    <div className="loading-state">
-      <div className="loading-spinner" />
-      <p>Cargando módulo...</p>
+    <div className="loading-state" role="status">
+      <span className="loading-spinner" aria-hidden="true" />
+      Cargando
     </div>
   )
 }

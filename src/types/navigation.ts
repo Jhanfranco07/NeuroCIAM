@@ -11,13 +11,13 @@ export type Page =
   | "accessibility"
   | "settings"
 
-export type NavigateHandler = (page: string) => void
+/** `detail` abre algo concreto dentro de la página: un juego o una persona. */
+export type NavigateHandler = (page: Page | "landing", detail?: string) => void
 
 export interface NavigationItem {
   id: Page
   label: string
   icon: LucideIcon
-  badge?: number
 }
 
 export interface PageMeta {
