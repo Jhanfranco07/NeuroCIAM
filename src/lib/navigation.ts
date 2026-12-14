@@ -1,64 +1,32 @@
-import {
-  Bell,
-  Brain,
-  ClipboardList,
-  FileText,
-  Home,
-  Settings,
-  User,
-  Users,
-  Accessibility,
-} from "lucide-react"
+import { Accessibility, Bell, ChartNoAxesColumn, ClipboardList, Home, Puzzle, SlidersHorizontal, User, Users } from "lucide-react"
 
 import type { NavigationItem, Page, PageMeta } from "@/types/navigation"
 
-export const navItems: NavigationItem[] = [
+export const personItems: NavigationItem[] = [
   { id: "home", label: "Inicio", icon: Home },
-  { id: "assessment", label: "Evaluación Cognitiva", icon: Brain },
-  { id: "results", label: "Mis Resultados", icon: ClipboardList },
-  { id: "staff", label: "Panel del Personal", icon: Users },
-  { id: "profile", label: "Mi Perfil", icon: User },
-  { id: "alerts", label: "Alertas", icon: Bell, badge: 4 },
-  { id: "reports", label: "Reportes", icon: FileText },
+  { id: "assessment", label: "Actividades", icon: Puzzle },
+  { id: "results", label: "Mis resultados", icon: ClipboardList },
+  { id: "profile", label: "Mi perfil", icon: User },
   { id: "accessibility", label: "Accesibilidad", icon: Accessibility },
-  { id: "settings", label: "Configuración de juegos", icon: Settings },
 ]
 
+export const staffItems: NavigationItem[] = [
+  { id: "staff", label: "Personas a cargo", icon: Users },
+  { id: "alerts", label: "Alertas", icon: Bell },
+  { id: "reports", label: "Reportes", icon: ChartNoAxesColumn },
+  { id: "settings", label: "Ajustes de juegos", icon: SlidersHorizontal },
+]
+
+export const navItems = [...personItems, ...staffItems]
+
 export const pageTitles: Record<Page, PageMeta> = {
-  home: {
-    title: "¡Buenos días, Rosa!",
-    subtitle: "Centro Integral de Atención al Adulto Mayor - CIAM Cusco",
-  },
-  assessment: {
-    title: "Evaluación Cognitiva",
-    subtitle: "Seleccione una actividad para comenzar su evaluación",
-  },
-  results: {
-    title: "Mis Resultados",
-    subtitle: "Historial de evaluaciones y evolución cognitiva",
-  },
-  staff: {
-    title: "Panel del Personal",
-    subtitle: "Gestión y monitoreo de adultos mayores registrados",
-  },
-  profile: {
-    title: "Mi Perfil",
-    subtitle: "Rosa Elena Mamani Quispe - Adulto Mayor",
-  },
-  alerts: {
-    title: "Sistema de Alertas",
-    subtitle: "Detección automática de cambios en rendimiento cognitivo",
-  },
-  reports: {
-    title: "Reportes",
-    subtitle: "Dashboard ejecutivo y exportación de datos",
-  },
-  accessibility: {
-    title: "Accesibilidad",
-    subtitle: "Opciones grandes y claras para adultos mayores",
-  },
-  settings: {
-    title: "Configuración de juegos",
-    subtitle: "Duración y parámetros de cada nivel de evaluación",
-  },
+  home: { title: "Inicio", subtitle: "Su día en el CIAM Cusco" },
+  assessment: { title: "Actividades", subtitle: "Elija una para empezar. No hay apuro." },
+  results: { title: "Mis resultados", subtitle: "Cómo le ha ido en sus evaluaciones" },
+  staff: { title: "Personas a cargo", subtitle: "Seguimiento de las personas mayores registradas en el CIAM" },
+  profile: { title: "Perfil", subtitle: "Datos, evaluaciones y plan de actividades" },
+  alerts: { title: "Alertas", subtitle: "Cambios en los puntajes que conviene revisar en persona" },
+  reports: { title: "Reportes", subtitle: "Resumen del centro para descargar o imprimir" },
+  accessibility: { title: "Accesibilidad", subtitle: "Ajuste la pantalla para verla y usarla con comodidad" },
+  settings: { title: "Ajustes de juegos", subtitle: "Tiempo y contenido de cada nivel" },
 }

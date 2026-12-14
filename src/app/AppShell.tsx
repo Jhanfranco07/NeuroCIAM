@@ -1,13 +1,13 @@
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 
-import AssessmentToast from "@/components/feedback/AssessmentToast"
+import { usePreferences } from "@/app/PreferencesContext"
 import LoadingState from "@/components/feedback/LoadingState"
 import AppFooter from "@/components/layout/AppFooter"
-import PageHeader from "@/components/layout/PageHeader"
+import BottomNav from "@/components/layout/BottomNav"
 import Sidebar from "@/components/layout/Sidebar"
 import TopNavbar from "@/components/layout/TopNavbar"
-import { useAppNavigation } from "@/hooks/useAppNavigation"
 import { pageTitles } from "@/lib/navigation"
+import type { NavigateHandler, Page } from "@/types/navigation"
 
 const HomePage = lazy(() => import("@/features/dashboard/HomePage"))
 const AssessmentPage = lazy(() => import("@/features/assessments/AssessmentPage"))
@@ -19,93 +19,62 @@ const ReportsPage = lazy(() => import("@/features/reports/ReportsPage"))
 const AccessibilityPage = lazy(() => import("@/features/accessibility/AccessibilityPage"))
 const SettingsPage = lazy(() => import("@/features/settings/SettingsPage"))
 
-export default function AppShell() {
-  const {
-    navigate,
-    page,
-    setSidebarOpen,
-    showAssessmentToast,
-    sidebarOpen,
-    largeText,
-    highContrast,
-    voiceGuide,
-    toggleLargeText,
-    toggleHighContrast,
-    toggleVoiceGuide,
-  } = useAppNavigation()
-  const currentPage = pageTitles[page]
+interface AppShellProps {
+  page: Page
+  detail?: string
+  onNavigate: NavigateHandler
+}
+
+export default function AppShell({ page, detail, onNavigate }: AppShellProps) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { say } = usePreferences()
+  const main = useRef<HTMLElement>(null)
+  const firstRender = useRef(true)
+  // El perfil de otra persona pertenece a la sección del equipo.
+  const section: Page = page === "profile" && detail && detail !== "rosa" ? "staff" : page
+  const meta = pageTitles[page]
+
+  useEffect(() => {
+    document.title = `${meta.title} | NeuroCIAM`
+    setMenuOpen(false)
+    // Al cambiar de pantalla, el teclado y el lector continúan desde el contenido nuevo.
+    if (firstRender.current) firstRender.current = false
+    else main.current?.focus({ preventScroll: true })
+  }, [page, detail, meta.title])
+
+  useEffect(() => {
+    say(`${meta.title}. ${meta.subtitle}`)
+  }, [meta, say])
 
   return (
-    <div className={`app-shell ${sidebarOpen ? "sidebar-open" : ""} ${largeText ? "large-text" : ""} ${highContrast ? "high-contrast" : ""}`} style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }}>
-      <Sidebar
-        activePage={page}
-        onClose={() => setSidebarOpen(false)}
-        onNavigate={navigate}
-        open={sidebarOpen}
-      />
-
-      <div className={`main-content ${sidebarOpen ? "sidebar-open" : ""}`}>
-        <TopNavbar
-          currentPage={currentPage}
-          onNavigate={navigate}
-          onToggleSidebar={() => setSidebarOpen((open) => !open)}
-          sidebarOpen={sidebarOpen}
-        />
-
-        <PageHeader currentPage={currentPage} onNavigate={navigate} page={page} />
-
-        <main style={{ flex: 1 }}>
-          <Suspense fallback={<LoadingState />}>{renderPage(page, navigate, largeText, highContrast, voiceGuide, toggleLargeText, toggleHighContrast, toggleVoiceGuide)}</Suspense>
+    <div className="app">
+      <Sidebar activePage={section} open={menuOpen} onClose={() => setMenuOpen(false)} onNavigate={onNavigate} />
+      <div className="app-main">
+        <TopNavbar title={meta.title} onNavigate={onNavigate} />
+        <main id="contenido" ref={main} tabIndex={-1}>
+          {page !== "home" && (
+            <header className="page-head">
+              <h1>{meta.title}</h1>
+              <p>{meta.subtitle}</p>
+            </header>
+          )}
+          <Suspense fallback={<LoadingState />}>{pages[page](onNavigate, detail)}</Suspense>
         </main>
-
-        <AppFooter onNavigate={navigate} />
+        <AppFooter onNavigate={onNavigate} />
       </div>
-
-      {showAssessmentToast && <AssessmentToast />}
+      <BottomNav activePage={section} menuOpen={menuOpen} onMenu={() => setMenuOpen((open) => !open)} onNavigate={onNavigate} />
     </div>
   )
 }
 
-function renderPage(
-  page: string,
-  navigate: (page: string) => void,
-  largeText: boolean,
-  highContrast: boolean,
-  voiceGuide: boolean,
-  toggleLargeText: () => void,
-  toggleHighContrast: () => void,
-  toggleVoiceGuide: () => void,
-) {
-  switch (page) {
-    case "home":
-      return <HomePage onNavigate={navigate} />
-    case "assessment":
-      return <AssessmentPage onNavigate={navigate} />
-    case "results":
-      return <ResultsPage onNavigate={navigate} />
-    case "staff":
-      return <StaffDashboardPage onNavigate={navigate} />
-    case "profile":
-      return <ProfilePage />
-    case "alerts":
-      return <AlertsPage />
-    case "reports":
-      return <ReportsPage />
-    case "accessibility":
-      return (
-        <AccessibilityPage
-          onNavigate={navigate}
-          largeText={largeText}
-          highContrast={highContrast}
-          voiceGuide={voiceGuide}
-          onToggleLargeText={toggleLargeText}
-          onToggleHighContrast={toggleHighContrast}
-          onToggleVoiceGuide={toggleVoiceGuide}
-        />
-      )
-    case "settings":
-      return <SettingsPage />
-    default:
-      return <HomePage onNavigate={navigate} />
-  }
+const pages: Record<Page, (navigate: NavigateHandler, detail?: string) => ReactNode> = {
+  home: (navigate) => <HomePage onNavigate={navigate} />,
+  assessment: (navigate, detail) => <AssessmentPage key={detail ?? "lista"} gameId={detail} onNavigate={navigate} />,
+  results: (navigate) => <ResultsPage onNavigate={navigate} />,
+  staff: (navigate) => <StaffDashboardPage onNavigate={navigate} />,
+  profile: (navigate, detail) => <ProfilePage personId={detail} onNavigate={navigate} />,
+  alerts: (navigate) => <AlertsPage onNavigate={navigate} />,
+  reports: () => <ReportsPage />,
+  accessibility: () => <AccessibilityPage />,
+  settings: () => <SettingsPage />,
 }
